@@ -1,0 +1,124 @@
+{/*
+  Drafted from the veritrail repo (README.md, lib/case-study.ts, lib/workflow.ts).
+  Rewrite in your own words, then remove `draft` from each section.
+*/}
+
+import reviewDiff from "./veritrail/review-diff.png";
+import signatureDialog from "./veritrail/signature-dialog.png";
+import auditTrail from "./veritrail/audit-trail.png";
+
+<CaseSection id="problem" draft>
+
+Labs that make or test medicines keep records that have to stand up to an audit years later. The rules for that are known as ALCOA+: every change needs a reason, every approval needs an electronic signature, and an auditor must be able to rebuild a record's history.
+
+Tools built around those rules tend to be slow and opaque. I focused on four questions:
+
+- **What changed?** Reviewers re-read whole records, because edits between versions aren't highlighted.
+- **Where's my record, and why?** Scientists can't see where a record is stuck, or why it came back.
+- **What am I signing?** Signature dialogs are cryptic, so people sign without knowing what they're attesting to.
+- **What happened to this record?** Audit trails are raw log tables: hard to filter, impossible to read as a story.
+
+<Callout label="how might we">
+How might we make review and approval fast, without weakening traceability?
+</Callout>
+
+</CaseSection>
+
+<CaseSection id="users" draft>
+
+Three proto-personas, one per role. They're assumptions drawn from my experience with software for regulated labs, not research findings.
+
+- **Ananya, lab scientist.** Runs tests and submits the records. Wants to submit correctly the first time and always know where a record is.
+- **Rohit, QA reviewer.** Checks what changed and approves with an electronic signature. Wants to review quickly and approve with confidence.
+- **Meera, auditor.** Reconstructs what happened to any record. Can read everything, change nothing.
+
+The prototype has a **View as** switch for each role, so every flow can be tried in a minute without signing in.
+
+</CaseSection>
+
+<CaseSection id="key-decisions" draft>
+
+<Decision n="01" title="Show only what changed, and let the layout follow the screen">
+<Options>
+Re-reading the whole record, as today. A side-by-side diff. An inline diff.
+</Options>
+<TradeOff>
+Two layouts to design, build and test. Unchanged fields are a click away instead of on screen.
+</TradeOff>
+<Why>
+Reviewers re-read whole records to find what changed. Now they see only the changed fields, beside the reviewer's request and the scientist's reason. Side by side on wide screens, inline on narrow ones, and the reviewer's own choice wins.
+</Why>
+</Decision>
+
+<Decision n="02" title="The signature says what it means before it asks for a password">
+<Options>
+A standard reason-and-password prompt. The meaning in plain words first, then the reason and password.
+</Options>
+<TradeOff>
+One more thing to read on every approval, which frequent approvers may learn to skim.
+</TradeOff>
+<Why>
+Cryptic dialogs leave people unsure what they're attesting to. The dialog now states "I approve this record as reviewed", and the signature is tied to that exact version. If the record changes afterwards, its fingerprint stops matching.
+</Why>
+</Decision>
+
+<Decision n="03" title="A failing result is a warning, not an error">
+<Options>
+Block out-of-spec results in the form. Allow them, and flag them.
+</Options>
+<TradeOff>
+Reviewers have to notice the flag, so it appears in three places: the form, the queue and the signature dialog.
+</TradeOff>
+<Why>
+If the form blocked failing results, people might re-test until they pass, or leave results out. That's the real data-integrity risk.
+</Why>
+</Decision>
+
+</CaseSection>
+
+<CaseSection id="what-shipped" draft>
+
+A case study and a working prototype. All three flows work end to end: submit a record, review and sign it, and trace it in the audit trail. It's front end only; demo data lives in the browser, and every person and record in it is fictional.
+
+<Screenshot
+  src={reviewDiff}
+  label="record review"
+  alt="Record VT-0142 showing changes since v2: the instrument DIS-02 struck out and DIS-03 inserted, and “bath at 37.0 °C” added to the observations, beside the reviewer's request and the scientist's reason."
+  caption="Review: only the changed fields, with removed text struck through and added text underlined."
+/>
+
+<Screenshot
+  src={signatureDialog}
+  label="approve and sign"
+  alt="The Approve and sign dialog: “By signing, you state: I approve this record as reviewed”, then a required reason and password."
+  caption="Sign: the meaning comes first, then the reason and password."
+/>
+
+<Screenshot
+  src={auditTrail}
+  label="audit trail"
+  alt="The audit trail as a timeline grouped by day, each event a sentence such as “Ananya Kulkarni submitted VT-0142 v3”, with the change reason and the diff inline."
+  caption="Audit: each event reads as a sentence. Filters live in the URL, with a table view and CSV export."
+/>
+
+A few things under the hood:
+
+- Every state change is a pure function in `lib/workflow.ts`. The seed data replays through the same functions, so it can't break the rules the prototype enforces.
+- Versions lock on submit. From v2 on, a change reason is required.
+- Status is never colour alone: each one has its own icon and label.
+
+<LiveLinks />
+
+</CaseSection>
+
+<CaseSection id="whats-next" draft>
+
+I haven't tested Veritrail with users yet. The plan is five moderated, think-aloud sessions across the three roles, using the prototype's seed data. For each task I'd measure completion, time on task, errors and a confidence rating.
+
+Open questions I'd take into the next version:
+
+- Should approving an out-of-spec result need a second signature?
+- How should the change view show edits to attachments, such as raw-data files?
+- Who reviews when the assigned reviewer is away, and how is that handover recorded?
+
+</CaseSection>

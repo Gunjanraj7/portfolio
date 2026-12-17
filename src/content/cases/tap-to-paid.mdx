@@ -1,0 +1,111 @@
+{/*
+  Drafted from the tap-to-paid repo (README.md, app/making-of/page.tsx, lib/story.ts).
+  Rewrite in your own words, then remove `draft` from each section.
+*/}
+
+import desktopDebit from "./tap-to-paid/desktop-debit.png";
+import phoneSteps from "./tap-to-paid/phone-steps.png";
+import storyboard from "./tap-to-paid/making-of-storyboard.png";
+
+<CaseSection id="problem" draft>
+
+Paying by UPI takes a scan and a PIN. Everything after that is invisible, and the questions people actually ask are hard to answer from the outside:
+
+- **Who checks my PIN?** Your bank. Not the app, and not the network.
+- **Did the money really move when it said "Paid"?** Your account was debited and the chaiwala's was credited, but the banks only settle with each other later, in net amounts.
+- **What if it fails halfway?** The payment is completed or reversed automatically, within an outer limit set by the Reserve Bank of India.
+
+The official documents answer all of this, but they're written for banks. The job was to turn them into something a curious non-expert can follow on a phone.
+
+</CaseSection>
+
+<CaseSection id="users" draft>
+
+- **Everyday UPI users.** Curious, not technical. They arrive from a link shared in a chat, on a phone.
+- **Designers and engineers.** Reviewers who want to see how it's made: the making-of page and the source.
+
+That set three constraints: assume no prior knowledge, work one-handed on a small phone, and be accurate enough that someone who works at a bank would nod along. So the design starts at a 360px screen, the language stays plain, and every technical term opens a definition in place.
+
+</CaseSection>
+
+<CaseSection id="key-decisions" draft>
+
+<Decision n="01" title="No statistic I couldn't check, even as a hook">
+<Options>
+Open with a headline usage number. Open with the payment itself, and cite only what a source supports.
+</Options>
+<TradeOff>
+The page loses the easiest hook there is.
+</TradeOff>
+<Why>
+No usage statistic could be verified against a source, so none is shown. Every technical claim traces to public NPCI or RBI documents, logged in the repo with its quote and page number.
+</Why>
+</Decision>
+
+<Decision n="02" title="Hand-placed diagram layout, sized for a 360px phone">
+<Options>
+Automatic layout. One hand-placed 320 × 290 coordinate space, where one unit is one pixel on a 360px phone.
+</Options>
+<TradeOff>
+Adding a player means placing it by hand.
+</TradeOff>
+<Why>
+Every label was placed by eye at phone size, and bigger screens only scale up. The same layers draw the live diagram and the stills used in the case study.
+</Why>
+</Decision>
+
+<Decision n="03" title="Motion over GSAP for scroll-driven animation">
+<Options>
+GSAP with ScrollTrigger. Motion's React hooks.
+</Options>
+<TradeOff>
+GSAP's ScrollTrigger can do more.
+</TradeOff>
+<Why>
+The story needs one thing: scroll position mapped onto SVG. Motion does that with React hooks, without a second animation system to keep in sync with React.
+</Why>
+</Decision>
+
+</CaseSection>
+
+<CaseSection id="what-shipped" draft>
+
+A scroll-driven story and a making-of case study. Both pages are static HTML, front end only, with no backend and no analytics.
+
+- A ₹20 packet travels between five players in a sticky diagram, tied to scroll. Scroll back and everything reverses.
+- A slow-motion replay, and a "what if…?" switcher where a wrong PIN, a low balance or a bank that doesn't respond breaks the payment at the right point.
+- Glossary cards for every technical term, and a three-question quiz.
+- With reduced motion on, nothing travels: the diagram cross-fades between stills.
+
+<Screenshot
+  src={desktopDebit}
+  label="the story · desktop"
+  alt="Desktop: the story text on the left, the sticky diagram on the right, with ₹20 leaving your bank and your balance ticking down."
+  caption="Desktop: the story on the left, the sticky diagram on the right."
+/>
+
+<Screenshot
+  src={phoneSteps}
+  label="the story · phone"
+  alt="Three phone screens: the name lookup travelling to the chaiwala's bank, both sides notified after payment, and a pending payment in the what-if."
+  caption="Phone: the diagram becomes a panel at the top of the screen."
+/>
+
+<Screenshot
+  src={storyboard}
+  label="making-of · storyboard"
+  alt="The making-of storyboard: the real diagram frozen at the end of each step, from 01 Start to 06 Debit, each with a one-line caption."
+  caption="The storyboard is the real diagram, drawn from the same data as the story and frozen at each step."
+/>
+
+<LiveLinks />
+
+</CaseSection>
+
+<CaseSection id="whats-next" draft>
+
+- **Test with real readers.** Watch non-technical people use it on mid-range phones, and fix wherever they get lost.
+- **Hindi and other Indian languages.** The copy is already data, so a translation is mostly a new data file, plus fonts that cover each script.
+- **Settlement at scale.** Animate many payments netting into one transfer between banks: the part of UPI people find most surprising.
+
+</CaseSection>

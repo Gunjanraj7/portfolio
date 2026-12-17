@@ -1,0 +1,62 @@
+/*
+ * Mission Control design tokens.
+ *
+ * One file: the Tailwind theme (@theme) and plain CSS variables (:root).
+ * To reuse in another project, copy this file and import it right after
+ * `@import "tailwindcss";`. Font families expect next/font to define
+ * --font-plex-sans and --font-plex-mono on <html>.
+ */
+
+@theme {
+  /* Colour. Default Tailwind palette is cleared so only these exist. */
+  --color-*: initial;
+  --color-bg: #0a0b0d;
+  --color-surface: #111317;
+  --color-raised: #16191e;
+  --color-border: #1f232a;
+  --color-text: #e8eaed;
+  --color-muted: #8b929c;
+  /* Faint is for non-text only (dividers, dashed borders, decoration).
+     It is 3.25:1 on bg, below WCAG AA for text. Use muted for small text. */
+  --color-faint: #5c636e;
+  /* Signal amber: primary button, focus ring, active states, key labels.
+     Never a background wash. */
+  --color-accent: #f5a524;
+  /* Status green: "online" and "shipped" dots only. */
+  --color-online: #3fb950;
+
+  /* Two weights only, matching the loaded font files. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  /* 6px corners everywhere. `full` exists only for status dots. */
+  --radius-*: initial;
+  --radius: 6px;
+  --radius-full: 9999px;
+
+  /* Motion: 150–250ms, ease-out. */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --container-page: 72rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+}
+
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --motion-distance: 8px;
+
+  --statusbar-height: 32px;
+
+  /* Hero grid: 1px lines, white at ~3%, 48px cells. */
+  --grid-line: rgb(255 255 255 / 0.03);
+  --grid-size: 48px;
+}
