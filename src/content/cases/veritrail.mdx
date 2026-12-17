@@ -1,17 +1,17 @@
 {/*
-  Drafted from the veritrail repo (README.md, lib/case-study.ts, lib/workflow.ts).
-  Rewrite in your own words, then remove `draft` from each section.
+  Sources: the veritrail repo (README.md, lib/case-study.ts, lib/workflow.ts).
+  Every claim here traces to one of them. Keep it that way when you edit.
 */}
 
 import reviewDiff from "./veritrail/review-diff.png";
 import signatureDialog from "./veritrail/signature-dialog.png";
 import auditTrail from "./veritrail/audit-trail.png";
 
-<CaseSection id="problem" draft>
+<CaseSection id="problem">
 
-Labs that make or test medicines keep records that have to stand up to an audit years later. The rules for that are known as ALCOA+: every change needs a reason, every approval needs an electronic signature, and an auditor must be able to rebuild a record's history.
+Labs that make or test medicines keep records that have to stand up to an audit years later. The rules are known as ALCOA+: every change needs a reason, every approval needs an electronic signature, and an auditor must be able to rebuild a record's history.
 
-Tools built around those rules tend to be slow and opaque. I focused on four questions:
+I work on software for regulated labs, and the tools built around these rules tend to be slow and opaque. I focused on four questions:
 
 - **What changed?** Reviewers re-read whole records, because edits between versions aren't highlighted.
 - **Where's my record, and why?** Scientists can't see where a record is stuck, or why it came back.
@@ -24,9 +24,9 @@ How might we make review and approval fast, without weakening traceability?
 
 </CaseSection>
 
-<CaseSection id="users" draft>
+<CaseSection id="users">
 
-Three proto-personas, one per role. They're assumptions drawn from my experience with software for regulated labs, not research findings.
+Three proto-personas, one per role. They're assumptions drawn from my work, not research findings. The test plan at the end is how I'd check them.
 
 - **Ananya, lab scientist.** Runs tests and submits the records. Wants to submit correctly the first time and always know where a record is.
 - **Rohit, QA reviewer.** Checks what changed and approves with an electronic signature. Wants to review quickly and approve with confidence.
@@ -36,7 +36,7 @@ The prototype has a **View as** switch for each role, so every flow can be tried
 
 </CaseSection>
 
-<CaseSection id="key-decisions" draft>
+<CaseSection id="key-decisions">
 
 <Decision n="01" title="Show only what changed, and let the layout follow the screen">
 <Options>
@@ -58,7 +58,7 @@ A standard reason-and-password prompt. The meaning in plain words first, then th
 One more thing to read on every approval, which frequent approvers may learn to skim.
 </TradeOff>
 <Why>
-Cryptic dialogs leave people unsure what they're attesting to. The dialog now states "I approve this record as reviewed", and the signature is tied to that exact version. If the record changes afterwards, its fingerprint stops matching.
+Cryptic dialogs leave people unsure what they're attesting to. Mine states "I approve this record as reviewed", and the signature is tied to that exact version. If the record changes afterwards, its fingerprint stops matching.
 </Why>
 </Decision>
 
@@ -76,9 +76,9 @@ If the form blocked failing results, people might re-test until they pass, or le
 
 </CaseSection>
 
-<CaseSection id="what-shipped" draft>
+<CaseSection id="what-shipped">
 
-A case study and a working prototype. All three flows work end to end: submit a record, review and sign it, and trace it in the audit trail. It's front end only; demo data lives in the browser, and every person and record in it is fictional.
+A case study and a working prototype. All three flows work end to end: submit a record, review and sign it, and trace it in the audit trail. It's front end only: demo data lives in the browser, and every person and record in it is fictional.
 
 <Screenshot
   src={reviewDiff}
@@ -101,7 +101,7 @@ A case study and a working prototype. All three flows work end to end: submit a 
   caption="Audit: each event reads as a sentence. Filters live in the URL, with a table view and CSV export."
 />
 
-A few things under the hood:
+Under the hood:
 
 - Every state change is a pure function in `lib/workflow.ts`. The seed data replays through the same functions, so it can't break the rules the prototype enforces.
 - Versions lock on submit. From v2 on, a change reason is required.
@@ -111,11 +111,11 @@ A few things under the hood:
 
 </CaseSection>
 
-<CaseSection id="whats-next" draft>
+<CaseSection id="whats-next">
 
 I haven't tested Veritrail with users yet. The plan is five moderated, think-aloud sessions across the three roles, using the prototype's seed data. For each task I'd measure completion, time on task, errors and a confidence rating.
 
-Open questions I'd take into the next version:
+Open questions for the next version:
 
 - Should approving an out-of-spec result need a second signature?
 - How should the change view show edits to attachments, such as raw-data files?

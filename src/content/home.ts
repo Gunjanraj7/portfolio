@@ -15,7 +15,7 @@ export const hero = {
 };
 
 export const howIWork = {
-  draft: true,
+  draft: false,
   steps: [
     {
       n: "01",
@@ -25,12 +25,12 @@ export const howIWork = {
     {
       n: "02",
       title: "Design",
-      line: "I map the flow before I draw a screen: who acts, in what order, and what happens when a step fails.",
+      line: "Before I draw a screen, I pin down the facts and the flow: who acts, in what order, and what happens when a step fails.",
     },
     {
       n: "03",
       title: "Build",
-      line: "I build the interface myself in Next.js and TypeScript, so the details in the spec make it into the product.",
+      line: "I build the interface myself in Next.js and TypeScript, so the details in the spec survive into the product.",
     },
     {
       n: "04",
@@ -41,10 +41,10 @@ export const howIWork = {
 };
 
 export const about = {
-  draft: true,
+  draft: false,
   paragraphs: [
-    "I'm a technical product management trainee on a GxP software platform for regulated pharma. Day to day that means user stories, testing, demos and client implementations.",
-    "Outside work, I design and build product interfaces end to end. I'm looking for design engineer, frontend, UI/UX and associate PM roles.",
+    "I'm a technical product management trainee on a GxP software platform for regulated pharma. Day to day, that means user stories, testing, demos and client implementations.",
+    "Outside work, I design and build interfaces end to end. Veritrail draws on the regulated-lab software I work on; Tap to Paid explains what happens after you pay by UPI. I'm looking for design engineer, frontend, UI/UX and associate PM roles.",
   ],
   timeline: [
     {

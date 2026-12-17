@@ -1,13 +1,13 @@
 {/*
-  Drafted from the tap-to-paid repo (README.md, app/making-of/page.tsx, lib/story.ts).
-  Rewrite in your own words, then remove `draft` from each section.
+  Sources: the tap-to-paid repo (README.md, app/making-of/page.tsx, lib/story.ts).
+  Every claim here traces to one of them. Keep it that way when you edit.
 */}
 
 import desktopDebit from "./tap-to-paid/desktop-debit.png";
 import phoneSteps from "./tap-to-paid/phone-steps.png";
 import storyboard from "./tap-to-paid/making-of-storyboard.png";
 
-<CaseSection id="problem" draft>
+<CaseSection id="problem">
 
 Paying by UPI takes a scan and a PIN. Everything after that is invisible, and the questions people actually ask are hard to answer from the outside:
 
@@ -17,9 +17,11 @@ Paying by UPI takes a scan and a PIN. Everything after that is invisible, and th
 
 The official documents answer all of this, but they're written for banks. The job was to turn them into something a curious non-expert can follow on a phone.
 
+So I worked facts first, then frames, then motion. Before drawing anything, I wrote the copy against primary sources: NPCI's UPI circular, its settlement process and product FAQ, and the RBI's rules for failed transactions. Where the documents didn't settle a point, I flagged it and recorded a decision instead of guessing.
+
 </CaseSection>
 
-<CaseSection id="users" draft>
+<CaseSection id="users">
 
 - **Everyday UPI users.** Curious, not technical. They arrive from a link shared in a chat, on a phone.
 - **Designers and engineers.** Reviewers who want to see how it's made: the making-of page and the source.
@@ -28,7 +30,7 @@ That set three constraints: assume no prior knowledge, work one-handed on a smal
 
 </CaseSection>
 
-<CaseSection id="key-decisions" draft>
+<CaseSection id="key-decisions">
 
 <Decision n="01" title="No statistic I couldn't check, even as a hook">
 <Options>
@@ -68,12 +70,12 @@ The story needs one thing: scroll position mapped onto SVG. Motion does that wit
 
 </CaseSection>
 
-<CaseSection id="what-shipped" draft>
+<CaseSection id="what-shipped">
 
 A scroll-driven story and a making-of case study. Both pages are static HTML, front end only, with no backend and no analytics.
 
 - A ₹20 packet travels between five players in a sticky diagram, tied to scroll. Scroll back and everything reverses.
-- A slow-motion replay, and a "what if…?" switcher where a wrong PIN, a low balance or a bank that doesn't respond breaks the payment at the right point.
+- A slow-motion replay, and a "what if…?" switcher where a wrong PIN, a low balance or a bank that doesn't respond breaks the payment at the right point. An early version gave each failure its own scroll step; as a switcher, readers pick the failure they care about.
 - Glossary cards for every technical term, and a three-question quiz.
 - With reduced motion on, nothing travels: the diagram cross-fades between stills.
 
@@ -102,7 +104,7 @@ A scroll-driven story and a making-of case study. Both pages are static HTML, fr
 
 </CaseSection>
 
-<CaseSection id="whats-next" draft>
+<CaseSection id="whats-next">
 
 - **Test with real readers.** Watch non-technical people use it on mid-range phones, and fix wherever they get lost.
 - **Hindi and other Indian languages.** The copy is already data, so a translation is mostly a new data file, plus fonts that cover each script.

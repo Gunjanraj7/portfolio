@@ -40,7 +40,6 @@ export const cases: CaseFile[] = [
     live: "https://veritrail-ux.vercel.app",
     repo: "https://github.com/Gunjanraj7/veritrail",
     prd: {
-      draft: true,
       problem: "Reviewers re-read whole records to find what changed between versions.",
       users: "Lab scientists, QA reviewers and auditors (proto-personas, not research).",
       decision: "Show only the changed fields, beside the request and the reason for the change.",
@@ -60,8 +59,7 @@ export const cases: CaseFile[] = [
     live: "https://tap-to-paid.vercel.app",
     repo: "https://github.com/Gunjanraj7/tap-to-paid",
     prd: {
-      draft: true,
-      problem: "UPI is used by everyone and understood by few. The answers sit in documents written for banks.",
+      problem: "After the PIN, a UPI payment is invisible. The answers sit in documents written for banks.",
       users: "Everyday UPI users arriving from a shared link, on a phone.",
       decision: "No unverified statistic, even as a hook. Every claim traces to NPCI or RBI.",
     },
