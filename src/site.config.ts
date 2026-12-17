@@ -3,7 +3,10 @@
  * [TODO: ...] marker on the site until it is filled in.
  */
 
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Pinned rather than read from VERCEL_PROJECT_PRODUCTION_URL: the project has
+// more than one .vercel.app name, and every link (OG images, sitemap, robots)
+// must use this one. VERCEL is set on every Vercel build, never locally.
+const productionHost = process.env.VERCEL ? "gunjanraj.vercel.app" : null;
 
 export const site = {
   name: "Gunjan",
