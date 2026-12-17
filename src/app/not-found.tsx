@@ -3,9 +3,10 @@ import Link from "next/link";
 import { buttonPrimary, container } from "@/components/ui/styles";
 import { publishedCases } from "@/content/cases";
 
+// No robots entry: Next.js adds <meta name="robots" content="noindex"> to
+// every 404 itself, and setting it here printed the tag twice.
 export const metadata: Metadata = {
   title: "Not found",
-  robots: { index: false },
 };
 
 export default function NotFound() {
